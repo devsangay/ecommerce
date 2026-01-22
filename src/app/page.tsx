@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/lib/store";
 import { useEffect } from "react";
 import { fetchProducts } from "@/lib/api/shared.api";
+import HeroSection from "@/components/home/hero-section";
+import FeaturedProducts from "@/components/home/featured-products";
 
 export default function Home() {
   const dispatch = useDispatch<AppDispatch>();
@@ -19,8 +21,9 @@ export default function Home() {
   console.log("Products:", products);
 
   return (
-    <div className="text-3xl font-bold text-center mt-20">
-      Tailwind is working 🚀
+    <section>
+      <HeroSection />
+      <FeaturedProducts />
       {products.map((product) => (
         <div key={product.id} className="mt-4">
           <h2 className="text-xl font-semibold">{product.name}</h2>
@@ -28,6 +31,6 @@ export default function Home() {
           <p className="text-green-600 font-bold">${product.price}</p>
         </div>
       ))}
-    </div>
+    </section>
   );
 }

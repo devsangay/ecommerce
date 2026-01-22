@@ -31,6 +31,16 @@
 
   --color-dark-indigo: #1A0B5B;
 
+  --color-pale-purple: #ECD2FA;
+
+  --color-sky-blue: #00C1FE;
+
+  --color-moderate-blue: #1D3178;
+
+  --color-pearl-blue: #E1E1E4;
+
+  --color-deep-blue: #15245E;
+
   --color-black: #000000;
   --color-black-high: #3d3935;
   --color-black-mid: #5f5955;
@@ -126,6 +136,43 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+
+:root {
+  font-family: var(--font-josefin), system-ui, sans-serif;
+  --font-size-base: 16px;
+   overflow: auto;
+
+  /* Chrome, Edge, Safari */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.discount-badge {
+  width: 90px;
+  height: 90px;
+  background: #1ec1ff;
+  border-radius: 55% 45% 60% 40% / 55% 100% 40% 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.no-select {
+  -webkit-user-select: none; /* Chrome, Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE/Edge */
+  user-select: none;         /* Standard */
+}
+
+/* 
+.blob {
+  aspect-ratio: 1;
+  clip-path: shape(from 82.15% 40.52%,curve to 79.26% 57.05% with 91.72% 50.00%,curve to 61.57% 75.03% with 66.81% 64.10%,curve to 47.12% 78.45% with 56.34% 85.95%,curve to 28.58% 66.07% with 37.91% 70.94%,curve to 24.86% 52.04% with 19.26% 61.19%,curve to 29.99% 28.69% with 30.47% 42.89%,curve to 42.54% 16.41% with 29.50% 14.49%,curve to 64.08% 24.69% with 55.58% 18.33%,curve to 82.15% 40.52% with 72.59% 31.05%);
+} */
 
 /* @layer base {
   * {

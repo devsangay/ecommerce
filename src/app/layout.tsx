@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
+import { Josefin_Sans } from 'next/font/google';
 import "./globals.css";
 import { Suspense } from "react";
 // import { Store } from "lucide-react";
 import StoreProvider from "./store-provicer";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/Footer";
+import Navbar from "@/components/common/Navbar";
+import MobileNavbar from "@/components/common/MobileNavbar";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -16,6 +19,11 @@ import Footer from "@/components/common/Footer";
 //   variable: "--font-geist-mono",
 //   subsets: ["latin"],
 // });
+const josefinSans = Josefin_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-josefin',
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -28,14 +36,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={josefinSans.variable}>
       <body>
         <Suspense fallback={<div>Loading...</div>}>
-          <StoreProvider>
-            <Header />
-            {children}
-            <Footer />
-          </StoreProvider>
+          <div className="min-h-screen">
+            <StoreProvider>
+              <Header />
+              <Navbar />
+              {children}
+              <Footer />
+            </StoreProvider>
+          </div>
         </Suspense>
       </body>
     </html>
