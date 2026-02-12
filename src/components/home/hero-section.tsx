@@ -11,7 +11,6 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 import { Button } from "../ui/button"
-import { supabase } from "@/lib/supabase/client"
 import { HeroProduct } from "./model/home.model"
 
 export default function HeroSection() {
@@ -23,19 +22,19 @@ export default function HeroSection() {
     Autoplay({ delay: 3000, stopOnInteraction: false })
   );
 
-  React.useEffect(() => {
-    const fetchHeroProducts = async () => {
-      const { data, error } = await supabase
-        .from('hero_discount_products').select('*');
+  // React.useEffect(() => {
+  //   const fetchHeroProducts = async () => {
+  //     const { data, error } = await supabase
+  //       .from('hero_discount_products').select('*');
 
-      if (error) {
-        setError(error.message);
-      } else {
-        setHeroProducts(data || []);
-      }
-    }
-    fetchHeroProducts();
-  }, []);
+  //     if (error) {
+  //       setError(error.message);
+  //     } else {
+  //       setHeroProducts(data || []);
+  //     }
+  //   }
+  //   fetchHeroProducts();
+  // }, []);
 
   if (error) {
     return <div>Error: {error}</div>;
@@ -60,7 +59,7 @@ export default function HeroSection() {
                     <Image src="/images/light.png" width={300} height={300} alt="light" />
                   </div>
                   <div className="w-[40%] h-full flex flex-col items-start justify-center gap-4">
-                    <p className="text-accent select-none select-none">Best Furniture For Your Castle.....</p>
+                    <p className="text-accent select-none">Best Furniture For Your Castle.....</p>
                     <p className="text-[53px] select-none">New Furniture Collection Trends in 2026</p>
                     <p className="text-sub-text select-none">Discover the 2026 furniture trends that blend sustainability, smart design, and modern comfort for contemporary living spaces.</p>
                     <Button variant="default" className="bg-accent text-white hover:bg-accent/90 cursor-pointer rounded-none">Shop Now</Button>

@@ -1,10 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
 import productsReducer from '../lib/state/product.slice';
 
-// export const reducers = {
-//   // Add your slice reducers here
-//   reducers: 
-// };
+export const reducers = {
+  // Add your slice reducers here
+  reducers: productsReducer
+};
 
 export const store = configureStore({
   reducer: {
